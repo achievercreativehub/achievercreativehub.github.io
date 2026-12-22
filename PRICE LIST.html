@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Picture Frames | Achiever Creative Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6fb;
+            color: #07133f;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            background: #07133f;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            border-bottom: 4px solid #ffc400;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ffc400;
+        }
+
+        .tagline {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #ddd;
+        }
+
+        /* =========================
+           MAIN CONTAINER
+        ========================= */
+
+        .container {
+            width: 92%;
+            max-width: 900px;
+            margin: 30px auto 60px;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            font-size: 32px;
+            color: #07133f;
+        }
+
+        .title p {
+            margin-top: 8px;
+            color: #666;
+        }
+
+        /* =========================
+           STEP INDICATOR
+        ========================= */
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 8px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #aaa;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .step-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ddd;
+            color: white;
+        }
+
+        .step.active {
+            color: #07133f;
+        }
+
+        .step.active .step-number {
+            background: #ffc400;
+            color: #07133f;
+        }
+
+        .line {
+            width: 35px;
+            height: 2px;
+            background: #ddd;
+        }
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 20px;
+        }
+
+        .section-title p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           SIZE BUTTONS
+        ========================= */
+
+        .size-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .size-card {
+            border: 2px solid #e3e6ef;
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            transition: 0.25s;
+        }
+
+        .size-card:hover {
+            transform: translateY(-3px);
+            border-color: #ffc400;
+        }
+
+        .size-card.selected {
+            background: #ffc400;
+            border-color: #ffc400;
+            color: #07133f;
+        }
+
+        .size-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .size-card h3 {
+            font-size: 18px;
+        }
+
+        .size-card p {
+            font-size: 12px;
+            margin-top: 5px;
+            color: #777;
+        }
+
+        .size-card.selected p {
+            color: #07133f;
+        }
+
+        /* =========================
+           FRAME TYPES
+        ========================= */
+
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+
+        .type-card {
+            padding: 17px 8px;
+            border: 2px solid #e5e7ee;
+            border-radius: 13px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .type-card:hover {
+            border-color: #ffc400;
+        }
+
+        .type-card.selected {
+            background: #07133f;
+            color: white;
+            border-color: #07133f;
+        }
+
+        .type-icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        /* =========================
+           PRICE RESULT
+        ========================= */
+
+        .price-result {
+            display: none;
+            background: #07133f;
+            color: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .price-result.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .selected-product {
+            color: #ffc400;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 42px;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .price-note {
+            font-size: 12px;
+            color: #ddd;
+        }
+
+        /* =========================
+           QUANTITY
+        ========================= */
+
+        .quantity-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .quantity-box button {
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 50%;
+            background: #ffc400;
+            color: #07133f;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .quantity {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* =========================
+           ORDER BUTTON
+        ========================= */
+
+        .order-btn {
+            display: none;
+            width: 100%;
+            border: none;
+            background: #ffc400;
+            color: #07133f;
+            padding: 17px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .order-btn.show {
+            display: block;
+        }
+
+        .order-btn:hover {
+            background: #e9b300;
+        }
+
+        /* =========================
+           SUMMARY
+        ========================= */
+
+        .summary {
+            display: none;
+            background: #fff;
+            border: 2px solid #e9ecf3;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .summary.show {
+            display: block;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .total {
+            font-size: 20px;
+            font-weight: bold;
+            color: #07133f;
+        }
+
+        /* =========================
+           CUSTOM SIZE
+        ========================= */
+
+        .custom {
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            background: #f8f9fd;
+            border-radius: 15px;
+        }
+
+        .custom p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .custom button {
+            background: transparent;
+            border: 2px solid #07133f;
+            color: #07133f;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #07133f;
+            color: white;
+            font-size: 12px;
+        }
+
+        footer span {
+            color: #ffc400;
+        }
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .title h1 {
+                font-size: 26px;
+            }
+
+            .size-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .type-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .steps {
+                gap: 4px;
+            }
+
+            .step {
+                font-size: 10px;
+            }
+
+            .line {
+                width: 15px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 400px) {
+
+            .type-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .step-number {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        ACHIEVER <span>CREATIVE HUB</span>
+    </div>
+
+    <div class="tagline">
+        Creating lifetime memories
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="title">
+        <h1>Picture Frames</h1>
+        <p>Choose your preferred size and frame type</p>
+    </div>
+
+
+    <!-- STEP INDICATOR -->
+
+    <div class="steps">
+
+        <div class="step active" id="step1">
+            <div class="step-number">1</div>
+            Size
+        </div>
+
+        <div class="line"></div>
+
+        <div class="step" id="step2">
+            <div class="step-number">2</div>
+            Type
+        </div>
+
+        <div class="line"></div>
+
+        <div class="step" id="step3">
+            <div class="step-number">3</div>
+            Order
+        </div>
+
+    </div>
+
+
+    <!-- SIZE SECTION -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>Choose Your Size</h2>
+            <p>Select one of the options below</p>
+        </div>
+
+        <div class="size-grid">
+
+            <div class="size-card" onclick="selectSize('small', this)">
+                <div class="size-icon">▢</div>
+                <h3>SMALL</h3>
+                <p>Perfect for personal spaces</p>
+            </div>
+
+            <div class="size-card" onclick="selectSize('medium', this)">
+                <div class="size-icon">□</div>
+                <h3>MEDIUM</h3>
+                <p>Ideal for homes & offices</p>
+            </div>
+
+            <div class="size-card" onclick="selectSize('large', this)">
+                <div class="size-icon">▣</div>
+                <h3>LARGE</h3>
+                <p>Make a bold statement</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FRAME TYPE SECTION -->
+
+    <div class="section" id="typeSection" style="display:none;">
+
+        <div class="section-title">
+
+            <h2 id="chosenSizeTitle">
+                Choose Frame Type
+            </h2>
+
+            <p>
+                Select the type of frame you want
+            </p>
+
+        </div>
+
+
+        <div class="type-grid">
+
+            <div class="type-card"
+                 onclick="selectType('normal', this)">
+
+                <span class="type-icon">▣</span>
+                Normal
+
+            </div>
+
+
+            <div class="type-card"
+                 onclick="selectType('shiny', this)">
+
+                <span class="type-icon">✦</span>
+                Shiny
+
+            </div>
+
+
+            <div class="type-card"
+                 onclick="selectType('clock', this)">
+
+                <span class="type-icon">◷</span>
+                Clock
+
+            </div>
+
+
+            <div class="type-card"
+                 onclick="selectType('acrylic', this)">
+
+                <span class="type-icon">▱</span>
+                Acrylic
+
+            </div>
+
+
+            <div class="type-card"
+                 onclick="selectType('acrylic-clock', this)">
+
+                <span class="type-icon">◴</span>
+                Acrylic Clock
+
+            </div>
+
+        </div>
+
+
+        <!-- PRICE -->
+
+        <div class="price-result" id="priceResult">
+
+            <div class="selected-product" id="selectedProduct">
+                A4 • Normal
+            </div>
+
+            <div class="price" id="price">
+                GH₵70
+            </div>
+
+            <div class="price-note">
+                Price per frame
+            </div>
+
+
+            <div class="quantity-box">
+
+                <button onclick="changeQuantity(-1)">
+                    −
+                </button>
+
+                <div class="quantity" id="quantity">
+                    1
+                </div>
+
+                <button onclick="changeQuantity(1)">
+                    +
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="summary" id="summary">
+
+            <div class="summary-row">
+                <span>Size</span>
+                <strong id="summarySize">A4</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Frame Type</span>
+                <strong id="summaryType">Normal</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Quantity</span>
+                <strong id="summaryQuantity">1</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Total</span>
+                <strong class="total" id="summaryTotal">
+                    GH₵70
+                </strong>
+            </div>
+
+        </div>
+
+
+        <button class="order-btn" id="orderButton" onclick="orderWhatsApp()">
+            Order on WhatsApp
+        </button>
+
+
+        <div class="custom">
+
+            <p>
+                Can't find the size or style you need?
+            </p>
+
+            <button onclick="customOrder()">
+                Request Custom Size
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    ACHIEVER <span>CREATIVE HUB</span><br>
+    Creating lifetime memories
+
+</footer>
+
+
+<script>
+
+    /* =========================================
+       PRICE DATABASE
+       ========================================= */
+
+    const prices = {
+
+        small: {
+
+            "A5": {
+                normal: 55,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            },
+
+            "A4": {
+                normal: 70,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            },
+
+            "11 × 13": {
+                normal: 80,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            },
+
+            "12 × 16": {
+                normal: 120,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            }
+
+        },
+
+
+        medium: {
+
+            "15 × 19": {
+                normal: 150,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            },
+
+            "16 × 20": {
+                normal: 180,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            },
+
+            "16 × 24 (A2)": {
+                normal: 250,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            },
+
+            "20 × 24": {
+                normal: 300,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            }
+
+        },
+
+
+        large: {
+
+            "20 × 30": {
+                normal: 400,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            },
+
+            "23 × 32": {
+                normal: 450,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            },
+
+            "24 × 36": {
+                normal: 550,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            },
+
+            "24 × 48": {
+                normal: 600,
+                shiny: 0,
+                clock: 0,
+                acrylic: 0,
+                "acrylic-clock": 0
+            }
+
+        }
+
+    };
+
+
+    /* =========================================
+       VARIABLES
+       ========================================= */
+
+    let selectedCategory = "";
+    let selectedFrameSize = "";
+    let selectedType = "";
+    let quantity = 1;
+
+
+    /* =========================================
+       SELECT SMALL / MEDIUM / LARGE
+       ========================================= */
+
+    function selectSize(category, element) {
+
+        selectedCategory = category;
+
+        selectedFrameSize = "";
+        selectedType = "";
+
+        quantity = 1;
+
+        /* Remove previous selection */
+
+        document
+            .querySelectorAll(".size-card")
+            .forEach(card => {
+                card.classList.remove("selected");
+            });
+
+        element.classList.add("selected");
+
+
+        /* Show exact-size section */
+
+        showExactSizes();
+
+
+        /* Update step */
+
+        document
+            .getElementById("step2")
+            .classList.add("active");
+
+
+        /* Scroll */
+
+        document
+            .getElementById("typeSection")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+    /* =========================================
+       CREATE EXACT SIZE BUTTONS
+       ========================================= */
+
+    function showExactSizes() {
+
+        const typeSection =
+            document.getElementById("typeSection");
+
+
+        typeSection.style.display = "block";
+
+
+        /*
+           Replace the contents of the section
+           with exact size selection.
+        */
+
+        typeSection.innerHTML = `
+
+            <div class="section-title">
+
+                <h2>
+                    Choose Your Exact Size
+                </h2>
+
+                <p>
+                    Select the size you want
+                </p>
+
+            </div>
+
+
+            <div
+                class="size-grid"
+                id="exactSizeGrid">
+            </div>
+
+
+            <div
+                id="frameTypeArea"
+                style="display:none;">
+            </div>
+
+        `;
+
+
+        const grid =
+            document.getElementById(
+                "exactSizeGrid"
+            );
+
+
+        const availableSizes =
+            Object.keys(
+                prices[selectedCategory]
+            );
+
+
+        availableSizes.forEach(size => {
+
+            const card =
+                document.createElement("div");
+
+
+            card.className =
+                "size-card";
+
+
+            card.innerHTML = `
+
+                <div class="size-icon">
+                    ▣
+                </div>
+
+                <h3>
+                    ${size}
+                </h3>
+
+                <p>
+                    Select this size
+                </p>
+
+            `;
+
+
+            card.onclick = function() {
+
+                selectExactSize(
+                    size,
+                    card
+                );
+
+            };
+
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+
+    /* =========================================
+       SELECT EXACT SIZE
+       ========================================= */
+
+    function selectExactSize(size, element) {
+
+        selectedFrameSize = size;
+
+
+        document
+            .querySelectorAll(
+                "#exactSizeGrid .size-card"
+            )
+            .forEach(card => {
+
+                card.classList.remove(
+                    "selected"
+                );
+
+            });
+
+
+        element.classList.add(
+            "selected"
+        );
+
+
+        showFrameTypes();
+
+
+        document
+            .getElementById(
+                "frameTypeArea"
+            )
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+    /* =========================================
+       SHOW FRAME TYPES
+       ========================================= */
+
+    function showFrameTypes() {
+
+        const area =
+            document.getElementById(
+                "frameTypeArea"
+            );
+
+
+        area.style.display = "block";
+
+
+        area.innerHTML = `
+
+            <div
+                class="section-title"
+                style="margin-top:30px;"
+            >
+
+                <h2>
+                    Choose Frame Type
+                </h2>
+
+                <p>
+                    ${selectedFrameSize}
+                </p>
+
+            </div>
+
+
+            <div class="type-grid">
+
+                <div
+                    class="type-card"
+                    onclick="
+                        selectType(
+                            'normal',
+                            this
+                        )
+                    "
+                >
+
+                    <span class="type-icon">
+                        ▣
+                    </span>
+
+                    Normal
+
+                </div>
+
+
+                <div
+                    class="type-card"
+                    onclick="
+                        selectType(
+                            'shiny',
+                            this
+                        )
+                    "
+                >
+
+                    <span class="type-icon">
+                        ✦
+                    </span>
+
+                    Shiny
+
+                </div>
+
+
+                <div
+                    class="type-card"
+                    onclick="
+                        selectType(
+                            'clock',
+                            this
+                        )
+                    "
+                >
+
+                    <span class="type-icon">
+                        ◷
+                    </span>
+
+                    Clock
+
+                </div>
+
+
+                <div
+                    class="type-card"
+                    onclick="
+                        selectType(
+                            'acrylic',
+                            this
+                        )
+                    "
+                >
+
+                    <span class="type-icon">
+                        ▱
+                    </span>
+
+                    Acrylic
+
+                </div>
+
+
+                <div
+                    class="type-card"
+                    onclick="
+                        selectType(
+                            'acrylic-clock',
+                            this
+                        )
+                    "
+                >
+
+                    <span class="type-icon">
+                        ◴
+                    </span>
+
+                    Acrylic Clock
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="price-result"
+                id="priceResult"
+            >
+
+                <div
+                    class="selected-product"
+                    id="selectedProduct">
+                </div>
+
+
+                <div
+                    class="price"
+                    id="price">
+                </div>
+
+
+                <div class="price-note">
+                    Price per frame
+                </div>
+
+
+                <div class="quantity-box">
+
+                    <button
+                        onclick="
+                            changeQuantity(-1)
+                        "
+                    >
+                        −
+                    </button>
+
+
+                    <div
+                        class="quantity"
+                        id="quantity">
+                        1
+                    </div>
+
+
+                    <button
+                        onclick="
+                            changeQuantity(1)
+                        "
+                    >
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="summary"
+                id="summary"
+            >
+
+                <div class="summary-row">
+
+                    <span>
+                        Size
+                    </span>
+
+                    <strong
+                        id="summarySize">
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Frame Type
+                    </span>
+
+                    <strong
+                        id="summaryType">
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Quantity
+                    </span>
+
+                    <strong
+                        id="summaryQuantity">
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Total
+                    </span>
+
+                    <strong
+                        class="total"
+                        id="summaryTotal">
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="order-btn"
+                id="orderButton"
+                onclick="orderWhatsApp()"
+            >
+                Order on WhatsApp
+            </button>
+
+
+            <div class="custom">
+
+                <p>
+                    Can't find the size you need?
+                </p>
+
+                <button
+                    onclick="customOrder()"
+                >
+                    Request Custom Size
+                </button>
+
+            </div>
+
+        `;
+
+    }
+
+
+    /* =========================================
+       SELECT FRAME TYPE
+       ========================================= */
+
+    function selectType(type, element) {
+
+        selectedType = type;
+
+
+        document
+            .querySelectorAll(
+                ".type-card"
+            )
+            .forEach(card => {
+
+                card.classList.remove(
+                    "selected"
+                );
+
+            });
+
+
+        element.classList.add(
+            "selected"
+        );
+
+
+        document
+            .getElementById(
+                "step3"
+            )
+            .classList.add(
+                "active"
+            );
+
+
+        showPrice();
+
+    }
+
+
+    /* =========================================
+       SHOW PRICE
+       ========================================= */
+
+    function showPrice() {
+
+        const price =
+            prices[selectedCategory]
+                 [selectedFrameSize]
+                 [selectedType];
+
+
+        const result =
+            document.getElementById(
+                "priceResult"
+            );
+
+
+        result.classList.add(
+            "show"
+        );
+
+
+        document.getElementById(
+            "selectedProduct"
+        ).innerText =
+
+            selectedFrameSize +
+            " • " +
+            formatType(
+                selectedType
+            );
+
+
+        if (price === 0) {
+
+            document.getElementById(
+                "price"
+            ).innerText =
+                "Contact Us";
+
+        }
+
+        else {
+
+            document.getElementById(
+                "price"
+            ).innerText =
+                "GH₵" + price;
+
+        }
+
+
+        quantity = 1;
+
+
+        document.getElementById(
+            "quantity"
+        ).innerText = quantity;
+
+
+        updateSummary();
+
+
+        document
+            .getElementById(
+                "orderButton"
+            )
+            .classList.add(
+                "show"
+            );
+
+    }
+
+
+    /* =========================================
+       FORMAT TYPE
+       ========================================= */
+
+    function formatType(type) {
+
+        const names = {
+
+            normal: "Normal",
+
+            shiny: "Shiny",
+
+            clock: "Clock",
+
+            acrylic: "Acrylic",
+
+            "acrylic-clock":
+                "Acrylic Clock"
+
+        };
+
+
+        return names[type];
+
+    }
+
+
+    /* =========================================
+       QUANTITY
+       ========================================= */
+
+    function changeQuantity(amount) {
+
+        quantity += amount;
+
+
+        if (quantity < 1) {
+
+            quantity = 1;
+
+        }
+
+
+        document.getElementById(
+            "quantity"
+        ).innerText = quantity;
+
+
+        updateSummary();
+
+    }
+
+
+    /* =========================================
+       UPDATE SUMMARY
+       ========================================= */
+
+    function updateSummary() {
+
+        if (
+            !selectedFrameSize ||
+            !selectedType
+        ) {
+
+            return;
+
+        }
+
+
+        const price =
+            prices[selectedCategory]
+                 [selectedFrameSize]
+                 [selectedType];
+
+
+        document.getElementById(
+            "summarySize"
+        ).innerText =
+            selectedFrameSize;
+
+
+        document.getElementById(
+            "summaryType"
+        ).innerText =
+            formatType(
+                selectedType
+            );
+
+
+        document.getElementById(
+            "summaryQuantity"
+        ).innerText =
+            quantity;
+
+
+        if (price > 0) {
+
+            document.getElementById(
+                "summaryTotal"
+            ).innerText =
+
+                "GH₵" +
+                (
+                    price *
+                    quantity
+                );
+
+        }
+
+        else {
+
+            document.getElementById(
+                "summaryTotal"
+            ).innerText =
+                "Contact Us";
+
+        }
+
+
+        document
+            .getElementById(
+                "summary"
+            )
+            .classList.add(
+                "show"
+            );
+
+    }
+
+
+    /* =========================================
+       WHATSAPP ORDER
+       ========================================= */
+
+    function orderWhatsApp() {
+
+        const price =
+            prices[selectedCategory]
+                 [selectedFrameSize]
+                 [selectedType];
+
+
+        let total =
+            price > 0
+
+            ? "GH₵" +
+              (
+                  price *
+                  quantity
+              )
+
+            : "Please confirm price";
+
+
+        const message =
+
+`Hello Achiever Creative Hub 👋
+
+I would like to order a picture frame.
+
+Size: ${selectedFrameSize}
+Frame Type: ${formatType(selectedType)}
+Quantity: ${quantity}
+Total: ${total}
+
+Please confirm availability and delivery details.`;
+
+
+        /*
+           CHANGE THIS NUMBER
+           TO YOUR WHATSAPP NUMBER.
+
+           Example:
+           233241234567
+        */
+
+        const phone =
+            "233246703859";
+
+
+        const url =
+            "https://wa.me/" +
+            phone +
+            "?text=" +
+            encodeURIComponent(
+                message
+            );
+
+
+        window.open(
+            url,
+            "_blank"
+        );
+
+    }
+
+
+    /* =========================================
+       CUSTOM SIZE
+       ========================================= */
+
+    function customOrder() {
+
+        const phone =
+            "233246703859";
+
+
+        const message =
+
+`Hello Achiever Creative Hub 👋
+
+I would like to request a custom picture frame size.`;
+
+
+        const url =
+            "https://wa.me/" +
+            phone +
+            "?text=" +
+            encodeURIComponent(
+                message
+            );
+
+
+        window.open(
+            url,
+            "_blank"
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
